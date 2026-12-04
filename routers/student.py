@@ -75,3 +75,19 @@ def get_percentage(
             detail="Student not found",
         )
     return percent
+
+@router.get("/health")
+def database_health():
+    try:
+        manager.view_list()
+
+        return {
+            "status": "alive",
+            "database": "connected"
+        }
+
+    except Exception:
+        raise HTTPException(
+            status_code=503,
+            detail="Database connection failed"
+        )
